@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen 💍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --reze-pink: #ff00cc; 
+            --reze-blue: #33ccff;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background: #000;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- ENVELOPE (The Gateway) --- */
+        #envelope-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #05050a;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 5000;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .envelope {
+            width: 180px; height: 130px;
+            background: #ff4d94;
+            position: relative;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 0 50px var(--reze-pink);
+            animation: pulse 2s infinite;
+            cursor: pointer;
+        }
+
+        .envelope::before {
+            content: ""; position: absolute; top: 0; left: 0;
+            border-top: 75px solid #ff80b3;
+            border-left: 90px solid transparent;
+            border-right: 90px solid transparent;
+        }
+
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        /* --- BACKGROUND --- */
+        .liquid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background: linear-gradient(125deg, #05050a, #1a1a2e, #240b36, #05050a);
+            background-size: 400% 400%;
+            animation: liquidMove 15s ease infinite;
+        }
+
+        @keyframes liquidMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* --- SCROLL PROGRESS LINE --- */
+        #progress-bar {
+            position: fixed;
+            top: 0; left: 0; height: 3px;
+            background: linear-gradient(to right, var(--reze-pink), var(--reze-blue));
+            z-index: 1000;
+            width: 0%;
+            transition: width 0.2s ease;
+            box-shadow: 0 0 10px var(--reze-pink);
+        }
+
+        /* --- LAYOUT --- */
+        #main-container { display: none; opacity: 0; transition: opacity 1s ease; }
+
+        .section {
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            perspective: 1000px;
+        }
+
+        /* --- THE GLASS CARD EFFECT --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            padding: 40px 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            
+            /* The Bounce Animation */
+            opacity: 0;
+            transform: rotateX(10deg) translateY(50px) scale(0.9);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .section.visible .glass-card {
+            opacity: 1;
+            transform: rotateX(0deg) translateY(0) scale(1);
+        }
+
+        /* --- TYPOGRAPHY --- */
+        .chapter-title {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 3.5rem;
+            color: var(--reze-pink);
+            text-shadow: 0 0 20px var(--reze-pink);
+            margin: 0 0 15px 0;
+        }
+
+        .letter-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            font-weight: 300;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .highlight {
+            color: var(--reze-pink);
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 0, 204, 0.3);
+        }
+
+        #timer {
+            font-size: 1.2rem;
+            color: var(--reze-blue);
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .animated-x {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 5rem;
+            color: var(--reze-pink);
+            margin-top: 20px;
+            display: inline-block;
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; text-shadow: 0 0 30px var(--reze-pink); }
+        }
+
+        .vday-msg {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 3rem;
+            color: var(--reze-pink);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-bar"></div>
+
+    <div id="envelope-overlay" onclick="unlockSite()">
+        <div class="envelope"><div style="text-align:center; padding-top:55px; font-size:30px;">❤️</div></div>
+        <p style="color:white; margin-top:30px; letter-spacing:4px; font-size: 0.8rem; font-weight: bold;">OPEN YOUR LETTER</p>
+    </div>
+
+    <div class="liquid-bg"></div>
+    
+    <div id="main-container">
+        <div class="section">
+            <div class="glass-card">
+                <h1 class="chapter-title">To My Queen...</h1>
+                <div id="timer">00d : 00h : 00m : 00s</div>
+                <p style="opacity:0.5; font-size: 0.8rem; letter-spacing: 2px;">Scroll down our timeline</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="glass-card">
+                <div class="letter-text">
+                    my dearest <span class="highlight">Mrs M</span> 🥺❤️💍 🦢🦋<br><br>
+                    from the moment I noticed you, I had no idea I was looking at the woman who would change my life forever. what started as simple msgs between two people who had chemistry became the safest place my heart has ever known🥺🫶🏼
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="glass-card">
+                <div class="letter-text">
+                    since the day we made it official on <span class="highlight">3 November 2024</span>, you have been more than just my girlfriend, you became my peace, my best friend, my home and the love I once prayed for without even realizing it.♡<br><br>
+                    we have crossed distance, faced ups and downs, shared laughter, wiped each other's tears and created memories that still replay in my mind like my favorite movie.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="glass-card">
+                <div class="letter-text">
+                    every single second with you is a chapter I would relive an <span class="highlight">infinity</span> times😭❤️🦋<br><br>
+                    you have seen me at my strongest and at my most vulnerable, yet you never let go of my hand. your patience, your effort, your sacrifices and the way you continue to choose me remind me every day how blessed I am to call you mine🥺❤️😭
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="glass-card">
+                <div class="letter-text">
+                    on this Valentine's day I don't just celebrate our love... I celebrate you. The woman who walked into my life and made it brighter, softer and more meaningful 🌻<br><br>
+                    I promise to keep choosing you, to keep growing with you and to keep building the beautiful story that is only just beginning.
+                </div>
+                <div class="animated-x">X♡</div>
+                <div class="vday-msg">Happy Valentine's Day!</div>
+                <p style="opacity:0.4; font-size:0.7rem; letter-spacing:3px;">MR & MRS MUHARIWA</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function unlockSite() {
+            const overlay = document.getElementById('envelope-overlay');
+            const main = document.getElementById('main-container');
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.visibility = 'hidden';
+                main.style.display = 'block';
+                setTimeout(() => main.style.opacity = '1', 100);
+                startTimer();
+                initObserver();
+            }, 800);
+        }
+
+        function startTimer() {
+            const start = new Date("November 3, 2024 00:00:00").getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const diff = now - start;
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById('timer').innerHTML = `${d}d : ${h}h : ${m}m : ${s}s`;
+            }, 1000);
+        }
+
+        function initObserver() {
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    } else {
+                        entry.target.classList.remove('visible');
+                    }
+                });
+            }, { threshold: 0.2 });
+            document.querySelectorAll('.section').forEach(s => obs.observe(s));
+        }
+
+        // Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>
